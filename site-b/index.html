@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactDesk — Independent Verification Desk</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site-head">
+  <h1>FactDesk</h1>
+  <p>An independent verification desk on the agentic web. Other sites' agents call this network; it answers only from its own records.</p>
+</header>
+
+<main class="layout">
+  <div>
+    <section class="panel">
+      <h2>Record archive</h2>
+      <table class="records">
+        <thead><tr><th>Claim as commonly stated</th><th>Verdict</th><th>Source</th></tr></thead>
+        <tbody id="records-body"></tbody>
+      </table>
+      <p class="note">FactDesk is a separate publisher from StoryForge Studio. When the studio's agents ask FactDesk to verify a claim, this network runs in the visitor's own browser, with the visitor's model — and it never sees the visitor's API key.</p>
+    </section>
+  </div>
+  <div>
+    <section class="panel">
+      <h2>Ask FactDesk directly</h2>
+      <div class="agentic-log" id="chat-log"></div>
+      <form class="agentic-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Verify: Apollo 11 landed on the Moon on July 24, 1969" autocomplete="off">
+        <button type="submit">Verify</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>AI model settings</h2>
+      <div class="settings-grid">
+        <label>Provider
+          <select id="set-provider">
+            <option value="mock">Demo Mode (no key, offline)</option>
+            <option value="otari">Mozilla Otari</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">Custom OpenAI-compatible endpoint</option>
+          </select>
+        </label>
+        <label>Router base URL <input type="text" id="set-baseurl"></label>
+        <label>Model <input type="text" id="set-model"></label>
+        <label>API key <input type="password" id="set-apikey"></label>
+      </div>
+      <p>
+        <button type="button" id="set-save">Save and restart</button>
+        <button type="button" id="set-clear" class="ghost">Delete stored settings</button>
+      </p>
+      <p class="note" id="set-status">Demo Mode is on.</p>
+    </section>
+    <section class="panel">
+      <h2>Execution trace</h2>
+      <ul class="agentic-trace" id="trace-list"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  Published agentic bundle:
+  <a href="./agent-manifest.json">agent-manifest.json</a> ·
+  <a href="./fact_desk.network.json">fact_desk.network.json</a> ·
+  <a href="./fact-records.json">fact-records.json</a>
+  — built for the Open Agentic Web Challenge.
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

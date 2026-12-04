@@ -1,0 +1,104 @@
+:root {
+  --ink: #1d1a12;
+  --paper: #faf7ef;
+  --accent: #8a6d1f;
+  --accent2: #1f4d8a;
+  --line: #ddd3ba;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+header.site-head {
+  padding: 28px 24px 18px;
+  border-bottom: 3px double var(--line);
+  text-align: center;
+}
+header.site-head h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: 0.02em; }
+header.site-head p { margin: 0; color: #5c5540; font-style: italic; }
+main.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+}
+@media (max-width: 860px) { main.layout { grid-template-columns: 1fr; } }
+section.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+section.panel h2 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.board-title { font-size: 1.3rem; font-weight: bold; min-height: 1.4em; }
+.scene-card {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: #fffdf6;
+}
+.scene-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.scene-card p { margin: 2px 0; }
+.scene-card .visual { color: #5c5540; font-style: italic; font-size: 0.9rem; }
+.archive-item { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.archive-item:last-child { border-bottom: none; }
+.archive-item .d { color: var(--accent); font-weight: bold; }
+.agentic-log {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fffdf6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.agentic-msg { padding: 8px 10px; border-radius: 8px; max-width: 92%; white-space: pre-wrap; }
+.agentic-msg-user { align-self: flex-end; background: #efe6c8; }
+.agentic-msg-assistant { align-self: flex-start; background: #f1efe8; }
+.agentic-msg-error { align-self: flex-start; background: #f8e3e0; color: #7a1d12; }
+.agentic-form { display: flex; gap: 8px; margin-top: 10px; }
+.agentic-form input[type="text"] { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+button, .agentic-btn {
+  font: inherit;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button.ghost, .agentic-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.agentic-trace { font-size: 0.82rem; color: #5c5540; max-height: 180px; overflow-y: auto; padding-left: 18px; }
+.settings-grid { display: grid; gap: 8px; }
+.settings-grid label { display: grid; gap: 4px; font-size: 0.9rem; }
+.settings-grid input, .settings-grid select { padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.note { font-size: 0.85rem; color: #5c5540; }
+pre.check-output {
+  background: #1d1a12; color: #e9e2cd; padding: 12px; border-radius: 8px;
+  white-space: pre-wrap; font-size: 0.82rem; max-height: 260px; overflow-y: auto;
+}
+table.records { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.records th, table.records td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.verdict-corrected { color: #a33327; font-weight: bold; }
+.verdict-confirmed { color: #2e6b30; font-weight: bold; }
+footer.site-foot { text-align: center; padding: 18px; color: #5c5540; font-size: 0.85rem; border-top: 1px solid var(--line); }
+footer.site-foot a { color: var(--accent2); }
+.agentic-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 16, 6, 0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.agentic-modal { background: #fff; border-radius: 12px; padding: 20px; max-width: 520px; width: calc(100% - 40px); }
+.agentic-modal h3 { margin-top: 0; }
+.agentic-modal-body { white-space: pre-wrap; font-family: inherit; font-size: 0.92rem; background: #faf7ef; padding: 10px; border-radius: 8px; max-height: 300px; overflow-y: auto; }
+.agentic-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }

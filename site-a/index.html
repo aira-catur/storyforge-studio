@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryForge Studio — an agentic content studio</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site-head">
+  <h1>StoryForge Studio</h1>
+  <p>An agentic content studio: research, independent fact-checking and scriptwriting — by agents, across sites, in your browser.</p>
+</header>
+
+<main class="layout">
+  <div>
+    <section class="panel">
+      <h2>Storyboard board</h2>
+      <div class="board-title" id="board-title">(no storyboard yet — ask the studio below)</div>
+      <div id="board-scenes"></div>
+    </section>
+    <section class="panel">
+      <h2>Studio archive</h2>
+      <div id="archive-list"></div>
+      <p class="note">The studio's local archive is deliberately imperfect — one famous date in it is wrong. Watch the independent FactDesk catch it.</p>
+    </section>
+    <section class="panel">
+      <h2>Spec conformance checks (MVP Profile 0.3, §6)</h2>
+      <p>
+        <button type="button" id="chk-validate">Validate this network</button>
+        <button type="button" id="chk-invalid" class="ghost">Reject an invalid network</button>
+        <button type="button" id="chk-policy" class="ghost">Peer policy: unlisted origin</button>
+        <button type="button" id="chk-peer" class="ghost">Load FactDesk as a peer</button>
+        <button type="button" id="chk-privacy" class="ghost">Run with private context attached</button>
+      </p>
+      <pre class="check-output" id="check-output">Results appear here.</pre>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel">
+      <h2>Ask the studio</h2>
+      <div class="agentic-log" id="chat-log"></div>
+      <form class="agentic-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Create a storyboard about the Apollo 11 moon landing" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <p class="note">Try: “Create a storyboard about the Apollo 11 moon landing”. Write actions (setting the title, adding scenes) always ask for your confirmation first, with the exact arguments shown.</p>
+    </section>
+    <section class="panel">
+      <h2>AI model settings (your key, your choice)</h2>
+      <div class="settings-grid">
+        <label>Provider
+          <select id="set-provider">
+            <option value="mock">Demo Mode (no key, offline)</option>
+            <option value="otari">Mozilla Otari</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">Custom OpenAI-compatible endpoint</option>
+          </select>
+        </label>
+        <label>Router base URL <input type="text" id="set-baseurl" placeholder="https://api.otari.ai/api/v1"></label>
+        <label>Model <input type="text" id="set-model" placeholder="alibaba/qwen3.8-flash"></label>
+        <label>API key <input type="password" id="set-apikey" placeholder="Stored only in this browser, never sent to other sites"></label>
+      </div>
+      <p>
+        <button type="button" id="set-save">Save and restart</button>
+        <button type="button" id="set-clear" class="ghost">Delete stored settings</button>
+      </p>
+      <p class="note" id="set-status">Demo Mode is on: the built-in deterministic model runs the full flow with no key and no cost.</p>
+    </section>
+    <section class="panel">
+      <h2>Execution trace</h2>
+      <ul class="agentic-trace" id="trace-list"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  Published agentic bundle:
+  <a href="./agent-manifest.json">agent-manifest.json</a> ·
+  <a href="./story_forge.network.json">story_forge.network.json</a> ·
+  <a href="./links.json">links.json</a> ·
+  runtime in <a href="../runtime/engine.mjs">../runtime/</a>
+  — built for the Open Agentic Web Challenge.
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
