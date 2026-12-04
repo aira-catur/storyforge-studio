@@ -47,9 +47,25 @@ landing date. The studio page also carries a conformance panel that runs
 the spec's §6 checks live (validation, invalid-network refusal, peer
 policy, peer loading, private-context isolation).
 
-For production hosting, serve the whole folder from any static HTTPS host
-and update `site-a/agent-manifest.json` (`allowed_peers`) and
-`site-a/links.json` to FactDesk's real origin/URL.
+## Live demo (production)
+
+- **StoryForge Studio:** https://aira-catur.github.io/storyforge-studio/site-a/
+- **FactDesk (human page):** https://aira-catur.github.io/factdesk/site-b/
+- **FactDesk (machine endpoint, second origin):** the `fact_desk` network
+  is served from the separate `factdesk` repository via the jsDelivr CDN
+  origin — `https://cdn.jsdelivr.net/gh/aira-catur/factdesk@main/site-b/`
+  — which is what `site-a/links.json` binds and what `allowed_peers`
+  allows. Two publishers, two origins: the studio page and the desk's
+  network endpoint do not share an origin, so the peer protocol
+  (manifest resolution, consent, local execution, key isolation) is
+  exercised for real.
+
+Verify the live sites with AgentSite Lint:
+
+```bash
+node tools/check_site.mjs https://aira-catur.github.io/storyforge-studio/site-a
+node tools/check_site.mjs https://cdn.jsdelivr.net/gh/aira-catur/factdesk@main/site-b
+```
 
 ## Check any agentic site (community tool)
 

@@ -1,7 +1,64 @@
-# SUBMISSION DRAFT — Open Agentic Web Challenge (DO NOT SUBMIT YET)
+# SUBMISSION DRAFT — Open Agentic Web Challenge
 
-*Draft only. Submission is a closing step to be decided by the main chat
-together with Catur. Checklist of what is still missing is at the bottom.*
+*Status 5 Dec 2026: everything that can be prepared without the demo
+video is DONE and live (see "Production deployment & form status" below).
+The Devpost form itself still has to be filled in a logged-in browser
+session and saved as a draft — that step is pending, as is the video.
+DO NOT press final submit until the video is attached.*
+
+## Production deployment & form status (5 Dec 2026)
+
+**Live URLs (all verified 5 Dec 2026):**
+
+- StoryForge Studio (site to submit):
+  https://aira-catur.github.io/storyforge-studio/site-a/
+- FactDesk human page: https://aira-catur.github.io/factdesk/site-b/
+- FactDesk machine endpoint (second origin, via jsDelivr CDN from the
+  separate `factdesk` repo):
+  https://cdn.jsdelivr.net/gh/aira-catur/factdesk@main/site-b/
+- Code repositories (public):
+  https://github.com/aira-catur/storyforge-studio ·
+  https://github.com/aira-catur/factdesk
+
+**Verification evidence:**
+
+- Local suite after the production config change: **25 passed, 0 failed**
+  (the storyboard flow in the suite now calls the *production* FactDesk
+  endpoint; consent origin asserted from links.json). One earlier run
+  hit a transient network stall and the runtime's 120 s execution budget
+  stopped it fail-closed, exactly as designed; the re-run passed in ~2 s.
+- AgentSite Lint against the live sites: **PASS** for StoryForge
+  (GitHub Pages), FactDesk (jsDelivr) and FactDesk (GitHub Pages).
+- Production end-to-end run (headless, live URLs): consent requested for
+  origin `https://cdn.jsdelivr.net` exactly once, 1 peer call, title +
+  3 scenes written, planted Apollo date corrected to July 20, 1969.
+- Real-browser run (Chromium) against the live sites: storyboard board
+  filled with the corrected date; FactDesk standalone corrected the claim
+  with its NASA source. Screenshots in `~/workspace/open-agentic-web/screenshots/`:
+  `storyforge-studio.png` (studio, initial), `storyforge-studio-demo.png`
+  (studio after the full demo flow, trace shows the cross-origin consent),
+  `factdesk.png` (FactDesk with its correction answer).
+
+**Devpost form fields — status:**
+
+| Field | Status |
+|---|---|
+| Project name | Ready (below) |
+| Tagline | Ready (below) |
+| Site URL | Ready — StoryForge production URL above |
+| Text description | Ready — full English text below |
+| Repository URL | Ready — storyforge-studio repo above |
+| Screenshots | Ready — 3 PNGs in `~/workspace/open-agentic-web/screenshots/` |
+| Demo video (<2 min, YouTube, public) | **MISSING — Catur must record it himself** (entrant explaining in person; AI-generated explanation is against the rules). Script ready: `~/workspace/open-agentic-web/SKRIP-VIDEO.md` (±45–60 s of speech) |
+| Otari email + Otari problem note | Not applicable unless the final demo runs on Otari with a real key — the live demo runs in zero-key Demo Mode / BYOK, no Otari account was used |
+| Final submit | **NOT pressed** — blocked on the video field |
+
+**Remaining, in order:** (1) Catur records the video (script provided) and
+uploads it to YouTube as public; (2) in a logged-in Devpost browser
+session as `aira-catur`, open the Open Agentic Web Challenge project,
+fill every field from this draft, attach screenshots + video link, save
+draft; (3) review once, then submit — before 11 Jan 2027 16:00 UTC
+(23:00 WIB).
 
 ## Project name
 
@@ -85,20 +142,27 @@ and the linter. All passing.
   separation of duties* — the writer and the checker are different
   publishers, and the user's browser enforces the boundary.
 
-## Still missing before submission (checklist)
+## Checklist (updated 5 Dec 2026)
 
-- [ ] Public HTTPS hosting for the project folder (e.g. GitHub Pages);
-      update `allowed_peers` + `links.json` to the production FactDesk URL.
-- [ ] Public GitHub repository for the code (open source, as the
-      challenge intends).
+- [x] Public HTTPS hosting — GitHub Pages for both sites; FactDesk's
+      network endpoint additionally served from a second origin
+      (jsDelivr CDN, separate repo). `allowed_peers` + `links.json`
+      point at the production FactDesk origin/URL.
+- [x] Public GitHub repositories — `aira-catur/storyforge-studio` and
+      `aira-catur/factdesk`.
 - [ ] Demo video, under 2 minutes, on YouTube (public), showing the
       project running in a browser with the entrant explaining it in
       person — per the rules the explanation must not be AI-generated.
+      Script written for Catur: `~/workspace/open-agentic-web/SKRIP-VIDEO.md`.
       Suggested flow: topic → archive hit → consent card → FactDesk
       correction → confirmed storyboard writes → conformance panel.
-- [ ] Screenshots of both sites for the submission form.
-- [ ] Decide Otari usage: if the final demo runs on Otari with a real
-      key, the form also needs the Otari account email and a sentence or
-      two about a problem faced using Otari.
+- [x] Screenshots of both sites — `~/workspace/open-agentic-web/screenshots/`
+      (studio initial, studio after the demo flow, FactDesk).
+- [x] Decide Otari usage: the live demo runs in Demo Mode / BYOK; no
+      Otari account was used, so no Otari email/problem note is owed.
+      (If Catur's recorded demo uses Otari with a real key, add the
+      Otari account email + 1–2 sentences about a problem faced.)
+- [ ] Fill the Devpost form from this draft in a logged-in browser
+      session and save as draft (needs the video link first).
 - [ ] Final decision to submit — main chat + Catur, before
       11 Jan 2027 16:00 UTC (23:00 WIB).
